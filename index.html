@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>云袖舞 - 中国古典舞学习平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 所有CSS样式保持不变 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "SimHei", sans-serif;
+        }
+        
+        :root {
+            --primary-color: #8b0000;
+            --secondary-color: #d4af37;
+            --accent-color: #f5f5dc;
+            --text-dark: #333;
+            --text-light: #fff;
+            --page-width: 1200px;
+        }
+        
+        body {
+            background-color: #f9f3e9;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: var(--page-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #6a0a0a);
+            color: var(--text-light);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--secondary-color);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .page {
+            display: none;
+            min-height: calc(100vh - 140px);
+            padding: 40px 0;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%238b0000"/><path d="M30,30 L70,30 L70,70 L30,70 Z" fill="none" stroke="%23d4af37" stroke-width="2"/><circle cx="50" cy="50" r="20" fill="none" stroke="%23d4af37" stroke-width="2"/></svg>');
+            background-size: cover;
+            color: var(--text-light);
+            padding: 100px 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            border: none;
+        }
+        
+        .cta-button:hover {
+            background-color: #e6c44c;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .features {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            font-size: 36px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 15px auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .feature-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .dance-categories {
+            padding: 80px 0;
+            background-color: var(--accent-color);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-img {
+            height: 180px;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 50px;
+        }
+        
+        .category-content {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .category-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .learning-sections {
+            padding: 80px 0;
+        }
+        
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .section-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .section-img {
+            height: 200px;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+        }
+        
+        .section-content {
+            padding: 20px;
+        }
+        
+        .section-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .detail-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .detail-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .detail-content h3 {
+            color: var(--primary-color);
+            margin: 25px 0 15px;
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 10px;
+        }
+        
+        .detail-content p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .detail-content ul {
+            margin: 15px 0 20px 30px;
+        }
+        
+        .detail-content li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .video-preview {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 30px 0;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .video-preview .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 60px;
+            transition: all 0.3s;
+        }
+        
+        .video-preview:hover .play-overlay {
+            background: rgba(0, 0, 0, 0.5);
+            font-size: 70px;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 30px 0;
+            display: none;
+        }
+        
+        .video-container.active {
+            display: block;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .back-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        .back-button:hover {
+            background-color: #6a0a0a;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .video-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .video-thumbnail {
+            height: 180px;
+            background-color: #555;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.7);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .play-button:hover {
+            background-color: rgba(139, 0, 0, 0.9);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .video-info {
+            padding: 15px;
+        }
+        
+        .video-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .video-modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            width: 90%;
+            max-width: 900px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .close-button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-button:hover {
+            color: var(--secondary-color);
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo" data-page="home">
+                    <span class="logo-icon">💃</span>
+                    <span>云袖舞</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active" data-page="home">首页</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 首页 -->
+    <section id="home-page" class="page active">
+        <div class="hero">
+            <div class="container">
+                <h1>探索中国古典舞的优雅之美</h1>
+                <p>中国古典舞承载着五千年中华文明的精髓，融合了武术、戏曲、诗歌等多种艺术形式的精华。通过专业教学视频、动作分解和文化讲解，掌握这一千年传承的舞蹈艺术，感受中华文化的深厚底蕴。</p>
+                <button class="cta-button" data-page="learning">开始学习</button>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="container">
+                <h2 class="section-title">核心功能</h2>
+                <div class="features-grid">
+                    <div class="feature-card" data-page="learning">
+                        <div class="feature-icon">🕺</div>
+                        <div class="feature-content">
+                            <h3>动作学习</h3>
+                            <p>系统学习古典舞的基本动作、身韵和技巧，从基础手位到复杂组合，循序渐进掌握古典舞精髓</p>
+                        </div>
+                    </div>
+                    <div class="feature-card" data-page="culture">
+                        <div class="feature-icon">📚</div>
+                        <div class="feature-content">
+                            <h3>文化背景</h3>
+                            <p>深入了解古典舞的历史渊源、文化内涵和艺术特色，探索不同时期、不同流派的舞蹈发展历程</p>
+                        </div>
+                    </div>
+                    <div class="feature-card" data-page="appreciation">
+                        <div class="feature-icon">🎭</div>
+                        <div class="feature-content">
+                            <h3>舞蹈欣赏</h3>
+                            <p>欣赏经典古典舞表演作品，感受大师级舞者的艺术魅力，提升审美能力和艺术修养</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dance-categories">
+            <div class="container">
+                <h2 class="section-title">舞蹈分类</h2>
+                <p style="text-align: center; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    中国古典舞经过数千年的发展，形成了丰富多样的舞蹈流派和风格。每种舞蹈都有其独特的艺术特色和文化背景，展现了中华民族不同历史时期的精神风貌和审美追求。
+                </p>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="han-tang">
+                        <div class="category-img">🌸</div>
+                        <div class="category-content">
+                            <h3>汉唐古典舞</h3>
+                            <p>以汉唐盛世文化为背景，动作大气磅礴，舞姿端庄典雅，再现古代宫廷乐舞的辉煌气象</p>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="dunhuang">
+                        <div class="category-img">🎎</div>
+                        <div class="category-content">
+                            <h3>敦煌舞</h3>
+                            <p>源自敦煌壁画艺术，姿态优美灵动，手势丰富多变，充满神秘浪漫的佛教艺术色彩</p>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="water-sleeve">
+                        <div class="category-img">🌊</div>
+                        <div class="category-content">
+                            <h3>水袖舞</h3>
+                            <p>以长袖为表现手段，动作流畅柔美，如行云流水，展现中国舞蹈独特的韵律美感</p>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="sword">
+                        <div class="category-img">⚔️</div>
+                        <div class="category-content">
+                            <h3>剑舞</h3>
+                            <p>刚柔并济，将武术的刚健与舞蹈的柔美完美结合，展现中华武术文化的深厚底蕴</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学习界面 -->
+    <section id="learning-page" class="page">
+        <div class="container">
+            <button class="back-button" data-page="home">← 返回首页</button>
+            <h2 class="section-title">动作学习</h2>
+            <p style="text-align: center; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                中国古典舞的动作学习是一个系统化的过程，需要从基础开始，循序渐进。以下三个部分是古典舞学习的核心内容，每个部分都包含了详细的理论讲解和实践演示。
+            </p>
+            <div class="sections-grid">
+                <div class="section-card" data-section="basic">
+                    <div class="section-img">👐</div>
+                    <div class="section-content">
+                        <h3>基础手位与脚位</h3>
+                        <p>学习古典舞的基本手形、手位和脚位，掌握舞蹈的基本形态和身体控制</p>
+                    </div>
+                </div>
+                <div class="section-card" data-section="sleeve">
+                    <div class="section-img">🌊</div>
+                    <div class="section-content">
+                        <h3>水袖技法</h3>
+                        <p>掌握水袖的基本运用方法和技巧，学习如何通过袖子表达情感和意境</p>
+                    </div>
+                </div>
+                <div class="section-card" data-section="body-rhythm">
+                    <div class="section-img">💃</div>
+                    <div class="section-content">
+                        <h3>身韵训练</h3>
+                        <p>学习古典舞的身韵元素和表现方法，培养舞蹈的内在韵律和艺术感染力</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 基础手位与脚位详情 -->
+    <section id="basic-detail-page" class="page">
+        <div class="container">
+            <button class="back-button" data-page="learning">← 返回学习</button>
+            <div class="detail-content">
+                <h2>古典舞基础手位与脚位</h2>
+                <p>中国古典舞的手位与脚位是舞蹈基础中的重要组成部分，它们构成了古典舞独特的身体语言和表现方式。正确掌握基本手位和脚位是学习古典舞的第一步，也是后续所有复杂动作的基础。</p>
+                
+                <h3>基本手位</h3>
+                <p>古典舞的手位丰富多样，每种手位都有其特定的表现意义和审美要求：</p>
+                <ul>
+                    <li><strong>山膀</strong>：双臂平展，如山峰般稳重，表现大气磅礴的气势</li>
+                    <li><strong>托掌</strong>：一手托天，一手按地，体现天地人合一的哲学思想</li>
+                    <li><strong>按掌</strong>：手掌下按，表现沉稳、内敛的情感</li>
+                    <li><strong>提襟</strong>：手提衣襟，展现优雅端庄的仪态</li>
+                    <li><strong>顺风旗</strong>：一手高举，一手平展，如旗帜飘扬，富有动感</li>
+                </ul>
+                
+                <h3>基本脚位</h3>
+                <p>古典舞的脚位不仅支撑身体平衡，更是舞蹈韵律的重要体现：</p>
+                <ul>
+                    <li><strong>丁字步</strong>：一脚跟靠另一脚弓处，成丁字形，是古典舞最基本的站姿</li>
+                    <li><strong>踏步</strong>：一脚在前，一脚在后，重心在前脚，后脚虚点地</li>
+                    <li><strong>弓步</strong>：一腿弯曲，一腿伸直，重心在弯曲的腿上，表现力量感</li>
+                    <li><strong>扑步</strong>：一腿深蹲，一腿伸直，身体前倾，表现低姿态的动作</li>
+                    <li><strong>点步</strong>：一脚支撑，另一脚脚尖点地，表现轻盈灵动的感觉</li>
+                </ul>
+                
+                <h3>学习要点</h3>
+                <p>学习手位与脚位时，需要注意以下几点：</p>
+                <ul>
+                    <li>保持身体的直立和重心的稳定</li>
+                    <li>手位要圆润饱满，指尖要有延伸感</li>
+                    <li>脚位要准确规范，步伐要轻盈稳健</li>
+                    <li>注意呼吸与动作的协调配合</li>
+                    <li>通过反复练习，形成肌肉记忆</li>
+                </ul>
+                
+                <div class="video-preview" data-video="https://player.bilibili.com/player.html?bvid=BV1JT411G7yp&autoplay=0">
+                    <div class="play-overlay">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-container" id="basic-video">
+                    <iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                
+                <p><strong>视频时长：9分58秒</strong></p>
+                <p><strong>难度级别：初级</strong></p>
+                <p><strong>学习建议：</strong>建议初学者反复观看此视频，跟随教学逐步练习每个手位和脚位。可以先从单一动作开始，熟练后再进行组合练习。每天坚持练习15-20分钟，一周后就能看到明显进步。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 水袖技法详情 -->
+    <section id="sleeve-detail-page" class="page">
+        <div class="container">
+            <button class="back-button" data-page="learning">← 返回学习</button>
+            <div class="detail-content">
+                <h2>水袖技法入门</h2>
+                <p>水袖是中国古典舞中极具特色的表现手段，通过袖子的舞动来增强舞蹈的表现力和艺术感染力。水袖技法源远流长，可以追溯到汉唐时期的宫廷乐舞，经过历代发展，形成了系统完整的技法体系。</p>
+                
+                <h3>水袖的历史渊源</h3>
+                <p>水袖的历史可以追溯到中国古代的服饰文化。在汉唐时期，宽袍大袖是贵族服饰的重要特征，舞者利用长袖的飘逸特性，创造了丰富多彩的袖舞。唐代诗人杜甫在《观公孙大娘弟子舞剑器行》中就有"㸌如羿射九日落，矫如群帝骖龙翔"的描写，生动展现了袖舞的艺术魅力。</p>
+                
+                <h3>基本水袖技法</h3>
+                <p>水袖技法丰富多样，主要包括以下几种基本动作：</p>
+                <ul>
+                    <li><strong>抖袖</strong>：通过手腕的快速抖动，使袖子产生波浪般的运动</li>
+                    <li><strong>扬袖</strong>：将袖子向上扬起，表现欢快、激昂的情绪</li>
+                    <li><strong>甩袖</strong>：用力将袖子甩出，展现力量感和爆发力</li>
+                    <li><strong>抛袖</strong>：将袖子抛向空中，形成优美的弧线</li>
+                    <li><strong>绕袖</strong>：将袖子绕身旋转，创造连绵不绝的视觉效果</li>
+                    <li><strong>收袖</strong>：将飞舞的袖子收回，表现内敛、含蓄的情感</li>
+                </ul>
+                
+                <div class="video-preview" data-video="https://player.bilibili.com/player.html?bvid=BV1Bh4y1k7x8&autoplay=0">
+                    <div class="play-overlay">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-container" id="sleeve-video">
+                    <iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                
+                <p><strong>视频时长：15分43秒</strong></p>
+                <p><strong>难度级别：中级</strong></p>
+                <p><strong>学习建议：</strong>建议在学习水袖技法前，先熟练掌握基本手位和身韵。开始时可使用较短的水袖练习，熟练后再使用标准长度的水袖。注意安全，避免在狭小空间练习，防止袖子碰到障碍物。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 身韵训练详情 -->
+    <section id="body-rhythm-detail-page" class="page">
+        <div class="container">
+            <button class="back-button" data-page="learning">← 返回学习</button>
+            <div class="detail-content">
+                <h2>身韵训练 - 提沉与冲靠</h2>
+                <p>身韵是中国古典舞的核心要素，它体现了中国传统文化中"气韵生动"的审美理念。身韵训练是古典舞学习的重要内容，通过系统的身韵练习，舞者能够掌握古典舞独特的内在韵律和表现方法。</p>
+                
+                <h3>身韵的概念与意义</h3>
+                <p>身韵，即身体的韵律，是中国古典舞区别于其他舞蹈形式的重要特征。它强调"以神领形，以形传神"，通过身体的动作表达内在的情感和意境。身韵训练不仅培养舞者的身体控制能力，更是塑造古典舞独特风格的重要手段。</p>
+                
+                <h3>提沉训练</h3>
+                <p>提沉是身韵训练的基础，通过呼吸的起伏带动身体的升降，形成内在的韵律感：</p>
+                <ul>
+                    <li><strong>提</strong>：吸气时，气息向上提升，带动脊椎逐节向上伸展</li>
+                    <li><strong>沉</strong>：呼气时，气息向下沉降，带动脊椎逐节向下放松</li>
+                    <li><strong>提沉的配合</strong>：提与沉要连贯自然，如波浪般起伏</li>
+                    <li><strong>提沉的表现</strong>：提表现轻盈、向上的情感，沉表现沉稳、向下的情感</li>
+                </ul>
+                
+                <h3>冲靠训练</h3>
+                <p>冲靠体现了身体的动态平衡，通过重心的移动和身体的倾斜，展现舞蹈的张力与美感：</p>
+                <ul>
+                    <li><strong>冲</strong>：身体向前倾斜，重心前移，表现向前的动势</li>
+                    <li><strong>靠</strong>：身体向后倾斜，重心后移，表现向后的动势</li>
+                    <li><strong>冲靠的转换</strong>：冲与靠要自然转换，形成身体的摆动</li>
+                    <li><strong>冲靠的应用</strong>：冲靠可以表现各种情感，如向往、回避、期待等</li>
+                </ul>
+                
+                <h3>冲靠训练视频</h3>
+                <div class="video-preview" data-video="https://player.bilibili.com/player.html?bvid=BV1J6HYe3Eo8&autoplay=0">
+                    <div class="play-overlay">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-container" id="chongkao-video">
+                    <iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <p><strong>视频时长：2分18秒</strong></p>
+                
+                <h3>提沉训练视频</h3>
+                <div class="video-preview" data-video="https://player.bilibili.com/player.html?bvid=BV166fiYtEfL&autoplay=0">
+                    <div class="play-overlay">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-container" id="tichen-video">
+                    <iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <p><strong>视频时长：3分18秒</strong></p>
+                
+                <p><strong>难度级别：初级</strong></p>
+                <p><strong>学习建议：</strong>身韵训练需要耐心和坚持，建议每天练习20-30分钟。初学时可对着镜子练习，观察自己的动作是否规范。注意呼吸的自然流畅，不要憋气。随着练习的深入，可以尝试将不同的身韵元素组合起来，创造更丰富的舞蹈语言。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文化背景 -->
+    <section id="culture-page" class="page">
+        <div class="container">
+            <button class="back-button" data-page="home">← 返回首页</button>
+            <h2 class="section-title">文化背景</h2>
+            <p style="text-align: center; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                中国古典舞承载着深厚的文化底蕴，每一种舞蹈流派都有其独特的历史渊源和文化内涵。了解这些背景知识，不仅能够帮助我们更好地理解舞蹈本身，还能深入体会其中蕴含的中华文化精神。
+            </p>
+            <div class="sections-grid">
+                <div class="section-card" data-culture="han-tang">
+                    <div class="section-img">🌸</div>
+                    <div class="section-content">
+                        <h3>汉唐古典舞</h3>
+                        <p>探索汉唐盛世的文化气象和舞蹈艺术，了解古代宫廷乐舞的辉煌成就</p>
+                    </div>
+                </div>
+                <div class="section-card" data-culture="dunhuang">
+                    <div class="section-img">🎎</div>
+                    <div class="section-content">
+                        <h3>敦煌舞</h3>
+                        <p>走进敦煌艺术宝库，探索壁画中的舞蹈形象和佛教文化的影响</p>
+                    </div>
+                </div>
+                <div class="section-card" data-culture="water-sleeve">
+                    <div class="section-img">🌊</div>
+                    <div class="section-content">
+                        <h3>水袖舞</h3>
+                        <p>了解水袖舞的历史演变和艺术特色，探索袖舞文化的深厚底蕴</p>
+                    </div>
+                </div>
+                <div class="section-card" data-culture="sword">
+                    <div class="section-img">⚔️</div>
+                    <div class="section-content">
+                        <h3>剑舞</h3>
+                        <p>探索剑舞与武术、戏曲的渊源，了解兵器舞蹈的文化内涵</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 汉唐古典舞文化详情 -->
+    <section id="han-tang-culture-page" class="page">
+        <div class="container">
+            <button class="back-button" data-page="culture">← 返回文化</button>
+            <div class="detail-content">
+                <h2>汉唐古典舞文化</h2>
+                <p>汉唐古典舞是以中国汉唐时期乐舞文化为背景创建的古典舞种类，它汲取了汉画像石、墓室壁画、陶俑等文物中的舞蹈形象，结合文献记载，再现了汉唐时期乐舞风貌。汉唐时期是中国古代乐舞发展的黄金时代，这一时期的舞蹈艺术达到了前所未有的高度。</p>
+                
+                <h3>历史背景与发展脉络</h3>
+                <p>汉代（公元前206年-公元220年）是中国历史上第一个长期统一的大帝国，政治稳定、经济繁荣为文化艺术的发展提供了良好条件。汉代乐舞继承了先秦时期的乐舞传统，同时又吸收了西域等地的外来元素，形成了独具特色的汉代乐舞体系。</p>
+                
+                <p>汉代乐舞主要分为两大类：一是宫廷乐舞，如《巴渝舞》、《七盘舞》等；二是民间乐舞，如《长袖舞》、《巾舞》等。汉代还设立了专门的乐舞机构"乐府"，负责收集整理民间音乐舞蹈。</p>
+                
+                <p>唐代（618年-907年）是中国封建社会的鼎盛时期，国力强盛、文化开放，乐舞艺术达到了巅峰。唐代宫廷设有专门的乐舞机构"教坊"和"梨园"，培养了大量优秀的乐舞人才。唐玄宗李隆基本人就是一位杰出的音乐家和舞蹈家，他创建的"梨园"被誉为中国最早的艺术学院。</p>
+                
+                <p>唐代乐舞种类繁多，有健舞、软舞、字舞、花舞、马舞等多种形式。著名的《霓裳羽衣舞》就是唐代乐舞的代表作，其音乐舞蹈都达到了极高的艺术水平。</p>
+                
+                <h3>艺术特色与审美特征</h3>
+                <p>汉唐古典舞具有鲜明的艺术特色：</p>
+                <ul>
+                    <li><strong>大气磅礴</strong>：动作开阔大方，气势恢宏，体现了大汉盛唐的雄浑气魄。汉代乐舞多以集体舞为主，动作刚劲有力；唐代乐舞则在刚健中增添了柔美，形成了刚柔相济的风格。</li>
+                    <li><strong>端庄典雅</strong>：舞姿优美端庄，体现了古代礼仪文化的深刻影响。无论是汉代的长袖舞还是唐代的软舞，都强调舞者的仪态美和动作的规范性。</li>
+                    <li><strong>圆流周转</strong>：动作轨迹多呈圆形，流畅自然，符合中国传统审美中"圆"的理念。这种圆形的运动轨迹不仅美观，也符合人体运动的自然规律。</li>
+                    <li><strong>文武兼备</strong>：既有文舞的柔美，也有武舞的刚健，刚柔相济。汉代的《剑舞》和唐代的《剑器舞》都是武舞的代表，展现了舞蹈与武术的完美结合。</li>
+                    <li><strong>意象丰富</strong>：通过舞蹈动作创造丰富的意象，如《七盘舞》中舞者在盘鼓上腾挪跳跃，象征登仙得道；《霓裳羽衣舞》则通过飘逸的舞姿营造仙境氛围。</li>
+                </ul>
+                
+                <h3>代表性作品与艺术成就</h3>
+                <p>汉唐古典舞的代表性作品包括：</p>
+                <ul>
+                    <li><strong>《踏歌》</strong>：再现古代民间踏歌而舞的欢乐场景。踏歌是一种古老的民间舞蹈形式，舞者联臂而歌，踏地为节，表现了劳动人民的生活情趣。</li>
+                    <li><strong>《相和歌》</strong>：展现汉代相和歌的表演形式。相和歌是汉代重要的音乐形式，由一人唱、多人和，配以简单的舞蹈动作。</li>
+                    <li><strong>《楚腰》</strong>：以细腰为美，展现楚国舞蹈的特色。"楚王好细腰，宫中多饿死"的历史典故，反映了楚国对细腰美的追求，这种审美也体现在舞蹈中。</li>
+                    <li><strong>《霓裳羽衣舞》</strong>：重现唐代著名的宫廷舞蹈。据传此舞为唐玄宗根据西域传来的《婆罗门曲》改编而成，舞者身着羽衣，动作飘逸如仙。</li>
+                    <li><strong>《剑器舞》</strong>：表现唐代公孙大娘的剑器舞风采。杜甫在《观公孙大娘弟子舞剑器行》中生动描绘了此舞的壮美场面："㸌如羿射九日落，矫如群帝骖龙翔。来如雷霆收震怒，罢如江海凝清光。"</li>
+                </ul>
+                
+                <h3>文化价值与当代意义</h3>
+                <p>汉唐古典舞的复兴不仅是对古代乐舞的复原，更是对中国传统文化精神的传承与发扬。它体现了以下几个方面的文化价值：</p>
+                <ul>
+                    <li><strong>历史价值</strong>：通过舞蹈再现历史，让现代人直观感受古代文化。汉唐古典舞为我们了解汉唐时期的社会生活、审美观念提供了生动的资料。</li>
+                    <li><strong>艺术价值</strong>：继承和发展了中国传统舞蹈的美学理念。汉唐古典舞在复原古代乐舞的同时，也融入了现代的创作理念，使传统艺术焕发新的生命力。</li>
+                    <li><strong>教育价值</strong>：通过舞蹈学习，传承中华优秀传统文化。学习汉唐古典舞不仅是技能训练，更是文化熏陶，有助于培养民族自豪感和文化自信心。</li>
+                    <li><strong>审美价值</strong>：培养人们对中国传统艺术的鉴赏能力。汉唐古典舞以其独特的艺术魅力，丰富了当代人的精神文化生活。</li>
+                    <li><strong>国际交流价值</strong>：作为中国文化的重要代表，汉唐古典舞在国际文化交流中发挥着重要作用，向世界展示中华文明的博大精深。</li>
+                </ul>
+                
+                <p>汉唐古典舞作为中国古典舞的重要流派，在当代舞蹈艺术中占有重要地位。它不仅在国内广受欢迎，也在国际舞台上展现了中国文化的独特魅力，成为传播中华文化的重要载体。随着时代的发展，汉唐古典舞也在不断创新，吸收现代元素，使这一古老的艺术形式焕发出新的生机与活力。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 敦煌舞文化详情 -->
+    <section id="dunhuang-culture-page" class="page">
+        <div class="container">
+            <button class="back-button" data-page="culture">← 返回文化</button>
+            <div class="detail-content">
+                <h2>敦煌舞文化</h2>
+                <p>敦煌舞源自敦煌莫高窟壁画中的乐舞形象，是20世纪70年代末创建的一个中国古典舞流派。敦煌莫高窟是世界文化遗产，保存了从4世纪到14世纪的大量佛教艺术珍品，其中丰富的乐舞图像为敦煌舞的创建提供了宝贵的素材。</p>
+                
+                <h3>历史渊源与发现过程</h3>
+                <p>敦煌位于古代丝绸之路的要冲，是东西方文化交流的重要枢纽。从十六国时期开始，历经北朝、隋、唐、五代、宋、西夏、元等朝代，敦煌莫高窟持续开凿了近千年。窟内壁画中保存了大量的乐舞图像，反映了各个历史时期的舞蹈风貌。</p>
+                
+                <p>这些乐舞图像主要包括：</p>
+                <ul>
+                    <li><strong>飞天</strong>：佛教艺术中歌舞奏乐的供养菩萨，姿态优美，衣带飘逸</li>
+                    <li><strong>伎乐天</strong>：在佛国世界中演奏音乐、表演舞蹈的天人，手持各种乐器</li>
+                    <li><strong>经变画中的乐舞</strong>：佛教经变画中描绘的乐舞场景，如《西方净土变》中的极乐世界舞蹈</li>
+                    <li><strong>世俗乐舞</strong>：反映当时社会生活的乐舞活动，如宴饮、庆典中的舞蹈</li>
+                </ul>
+                
+                <p>敦煌舞的创建始于20世纪70年代，舞蹈家们深入敦煌莫高窟，临摹壁画中的舞蹈形象，研究古代文献，最终创建了这一独具特色的舞蹈流派。</p>
+                
+                <h3>艺术特色与表现形式</h3>
+                <p>敦煌舞以敦煌壁画中的舞蹈形象为蓝本，形成了独特的艺术风格：</p>
+                <ul>
+                    <li><strong>"S"形体态</strong>：身体呈"S"形曲线，体现柔美婀娜的体态。这种体态源于壁画中飞天的形象，强调身体的曲线美。</li>
+                    <li><strong>丰富的手姿</strong>：手形丰富多变，如兰花指、荷花手、佛手等，每种手姿都有特定的象征意义。</li>
+                    <li><strong>多曲线的动作轨迹</strong>：动作线条多呈曲线，流畅优美，如行云流水般自然。</li>
+                    <li><strong>独特的道具运用</strong>：善于运用琵琶、箜篌、笛子等乐器作为舞蹈道具，再现壁画中的乐舞场景。</li>
+                    <li><strong>佛教艺术气息</strong>：带有浓厚的佛教艺术色彩和神秘感，动作中蕴含着禅意和超脱尘世的精神追求。</li>
+                    <li><strong>色彩丰富的服饰</strong>：服饰色彩鲜艳，纹样繁复，再现了唐代服饰的华丽风格。</li>
+                </ul>
+                
+                <h3>代表性作品与艺术成就</h3>
+                <p>敦煌舞的代表性作品是大型舞剧《丝路花雨》，该剧创作于1979年，是敦煌舞的开山之作：</p>
+                <ul>
+                    <li><strong>创作背景</strong>：为庆祝中华人民共和国成立30周年而创作，以丝绸之路和敦煌壁画为题材</li>
+                    <li><strong>艺术成就</strong>：荣获中国文化部"庆祝中华人民共和国成立30周年献礼演出"创作一等奖、演出一等奖</li>
+                    <li><strong>国际影响</strong>：先后在朝鲜、日本、意大利、泰国、法国、拉美等地演出，深受国际观众好评</li>
+                    <li><strong>历史意义</strong>：标志着敦煌舞这一新舞种的正式确立，开创了"复活壁画舞蹈"的先河</li>
+                </ul>
+                
+                <p>除《丝路花雨》外，还有《敦煌彩塑》、《飞天》、《千手观音》等优秀作品，都在国内外产生了广泛影响。《千手观音》在2005年春节联欢晚会上的表演，更是让敦煌舞为全国观众所熟知。</p>
+                
+                <h3>文化价值与当代意义</h3>
+                <p>敦煌舞不仅是一种舞蹈形式，更是敦煌文化的重要组成部分，它具有多方面的文化价值：</p>
+                <ul>
+                    <li><strong>历史研究价值</strong>：为研究中国古代乐舞史提供了活态资料，通过舞蹈再现了古代乐舞的风貌</li>
+                    <li><strong>艺术创新价值</strong>：开创了从静态壁画到动态舞蹈的艺术转化之路，为传统艺术的现代化提供了范例</li>
+                    <li><strong>文化交流价值</strong>：体现了丝绸之路上多元文化的交流与融合，是东西方文化交流的见证</li>
+                    <li><strong>文化传承价值</strong>：使古老的敦煌艺术在当代焕发新的生命力，促进了传统文化的传承与发展</li>
+                    <li><strong>美学教育价值</strong>：通过优美的舞蹈形式，培养观众的审美能力和艺术修养</li>
+                </ul>
+                
+                <p>敦煌舞的创建和发展，是中国当代舞蹈艺术的重要成就。它不仅丰富了中国古典舞的艺术宝库，也为世界舞蹈艺术贡献了独特的东方美学。如今，敦煌舞已成为中国文化的靓丽名片，在世界舞台上展现着中华文明的博大精深。</p>
+                
+                <h3>学习与研究方法</h3>
+                <p>对于想要深入学习敦煌舞的爱好者和研究者，可以采取以下方法：</p>
+                <ul>
+                    <li>实地考察敦煌莫高窟，亲身感受壁画艺术的魅力</li>
+                    <li>学习敦煌舞的基本动作和体态，掌握其独特的艺术语言</li>
+                    <li>研究敦煌学的相关文献，了解敦煌文化的历史背景</li>
+                    <li>观摩《丝路花雨》等经典作品的演出或录像</li>
+                    <li>参加专业的敦煌舞培训课程，接受系统训练</li>
+                </ul>
+                
+                <p>敦煌舞作为中国古典舞的重要分支，不仅具有很高的艺术价值，也是中华文化的重要组成部分。通过学习敦煌舞，我们不仅能掌握一门优美的艺术形式，更能深入了解中华文化的深厚底蕴和多元包容的精神特质。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 水袖舞文化详情 -->
+    <section id="water-sleeve-culture-page" class="page">
+        <div class="container">
+            <button class="back-button" data-page="culture">← 返回文化</button>
+            <div class="detail-content">
+                <h2>水袖舞文化</h2>
+                <p>水袖舞是中国古典舞中极具特色的舞蹈形式，其历史可以追溯到中国古代的宫廷乐舞和戏曲表演。水袖最初源于中国古代服饰中的长袖，后来逐渐发展成为一种独特的舞蹈表现手段，成为中国古典舞的重要分支。</p>
+                
+                <h3>历史发展脉络</h3>
+                <p>水袖舞的历史源远流长，经历了多个发展阶段：</p>
+                <ul>
+                    <li><strong>先秦时期</strong>：在《韩非子·五蠹》中就有"长袖善舞"的记载，说明当时已有利用长袖舞蹈的传统。战国时期的楚国尤其盛行长袖舞。</li>
+                    <li><strong>汉代</strong>：袖舞达到第一个高峰，汉画像石中可见大量长袖舞形象。汉代的长袖舞既有宫廷的雅乐舞，也有民间的俗乐舞。</li>
+                    <li><strong>唐代</strong>：袖舞更加丰富多样，成为宫廷乐舞的重要组成部分。唐代的《霓裳羽衣舞》就是典型的长袖舞蹈。</li>
+                    <li><strong>宋元时期</strong>：袖舞融入戏曲表演，形成戏曲水袖。宋杂剧和元杂剧中都有水袖的运用。</li>
+                    <li><strong>明清时期</strong>：水袖技法更加系统化，成为戏曲表演的重要技巧。京剧、昆曲等戏曲剧种都发展了丰富的水袖技法。</li>
+                    <li><strong>近现代</strong>：水袖从戏曲中独立出来，发展成为独立的舞蹈形式。20世纪50年代以后，水袖舞逐渐成为中国古典舞的重要门类。</li>
+                </ul>
+                
+                <h3>艺术特色与技术体系</h3>
+                <p>水袖舞具有独特的艺术特色：</p>
+                <ul>
+                    <li><strong>以袖传情</strong>：通过袖子的舞动表达各种情感和意境。不同的袖技可以表现喜怒哀乐等各种情绪。</li>
+                    <li><strong>技法丰富</strong>：包括抖、扬、甩、抛、绕、收、抓、搭等多种技法，每种技法都有特定的表现功能。</li>
+                    <li><strong>线条优美</strong>：袖子的运动轨迹形成优美的线条，如行云流水般自然流畅。</li>
+                    <li><strong>虚实结合</strong>：实体的身体与虚体的袖子相结合，创造丰富的视觉效果和空间感。</li>
+                    <li><strong>刚柔相济</strong>：既有柔美的飘动，也有刚劲的发力，体现了中国传统文化中阴阳平衡的理念。</li>
+                    <li><strong>韵律独特</strong>：水袖的运动与呼吸相配合，形成独特的韵律感，体现了"气韵生动"的审美追求。</li>
+                </ul>
+                
+                <h3>文化内涵与哲学思想</h3>
+                <p>水袖舞蕴含着深厚的文化内涵：</p>
+                <ul>
+                    <li><strong>服饰文化的体现</strong>：反映了中国古代宽袍大袖的服饰特点，体现了古人对服装美的追求。</li>
+                    <li><strong>审美理念的表达</strong>：体现了中国传统文化中对"线"的审美追求，通过线条的美感传达艺术意境。</li>
+                    <li><strong>哲学思想的映射</strong>：通过袖子的虚实变化，体现道家"有无相生"的哲学思想。</li>
+                    <li><strong>情感表达的载体</strong>：成为表达中国人含蓄内敛情感的重要方式，通过外在的形体动作表现内在的情感世界。</li>
+                    <li><strong>天人合一理念</strong>：水袖的飘逸灵动体现了人与自然和谐统一的哲学观念。</li>
+                </ul>
+                
+                <h3>代表性作品与艺术成就</h3>
+                <p>水袖舞的代表性作品包括：</p>
+                <ul>
+                    <li><strong>《长袖舞》</strong>：传统水袖舞的代表作品，再现了汉代长袖舞的风采</li>
+                    <li><strong>《春江花月夜》</strong>：以水袖表现诗情画意，通过袖子的舞动描绘月夜春江的美景</li>
+                    <li><strong>《梨花情》</strong>：通过水袖表达细腻情感，展现女性柔美温婉的气质</li>
+                    <li><strong>《袖舞翩跹》</strong>：展现水袖的各种技法，是水袖技巧的集大成之作</li>
+                    <li><strong>《水月洛神》</strong>：将水袖与神话传说相结合，创造梦幻般的艺术效果</li>
+                </ul>
+                
+                <p>这些作品不仅在艺术上取得了很高成就，也为水袖舞的传承和发展做出了重要贡献。</p>
+                
+                <h3>当代发展与创新</h3>
+                <p>在现代古典舞创作中，水袖舞继续发挥着重要作用：</p>
+                <ul>
+                    <li><strong>技法创新</strong>：在传统技法基础上，发展出新的水袖技巧，如多层水袖、异形水袖等</li>
+                    <li><strong>表现形式拓展</strong>：与其他舞蹈元素相结合，创造新的表现形式，如将水袖与现代舞、芭蕾舞相结合</li>
+                    <li><strong>题材多样化</strong>：表现内容从传统题材扩展到现代生活，如水袖舞也可以表现当代人的情感和思想</li>
+                    <li><strong>国际交流</strong>：成为国际舞蹈交流中的重要内容，许多外国舞者也学习并表演水袖舞</li>
+                    <li><strong>教育普及</strong>：水袖舞进入专业舞蹈院校的课程体系，成为培养舞蹈人才的重要内容</li>
+                </ul>
+                
+                <p>水袖舞作为中国古典舞的瑰宝，不仅在国内广受欢迎，也在国际舞台上展现了中国文化的独特魅力。它那飘逸灵动、含蓄深沉的舞蹈语言，成为世界了解中国传统文化的重要窗口。随着时代的发展，水袖舞必将在传承中创新，在创新中发展，继续为世界舞蹈艺术贡献中国智慧和中国美感。</p>
+                
+                <h3>学习水袖舞的建议</h3>
+                <p>对于想要学习水袖舞的爱好者，建议从以下几个方面入手：</p>
+                <ul>
+                    <li>先打好古典舞基础，掌握基本的身韵和手位</li>
+                    <li>从短袖开始练习，逐步过渡到长袖</li>
+                    <li>注重呼吸与动作的协调配合</li>
+                    <li>观摩优秀的水袖舞作品，学习大师的表演技巧</li>
+                    <li>在专业老师指导下进行系统训练</li>
+                    <li>勤加练习，形成肌肉记忆</li>
+                </ul>
+                
+                <p>通过系统学习和刻苦训练，相信每一位爱好者都能掌握水袖舞的精髓，用这种优美的艺术形式表达自己的情感和思想。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 剑舞文化详情 -->
+    <section id="sword-culture-page" class="page">
+        <div class="container">
+            <button class="back-button" data-page="culture">← 返回文化</button>
+            <div class="detail-content">
+                <h2>剑舞文化</h2>
+                <p>剑舞是中国古典舞中独具特色的舞蹈形式，它将武术的刚健与舞蹈的柔美完美结合，形成了独特的艺术风格。剑舞不仅是一种艺术表演形式，更是中国传统文化中"文武双全"理想的体现，展现了中华民族的精神气质。</p>
+                
+                <h3>历史渊源与发展演变</h3>
+                <p>剑舞的历史可以追溯到中国古代的武舞：</p>
+                <ul>
+                    <li><strong>先秦时期</strong>：在周代的"六舞"中就有持兵器的舞蹈，称为"武舞"。《诗经》中也有关于武舞的记载。</li>
+                    <li><strong>汉代</strong>：剑舞更加普及，《史记·项羽本纪》中记载了项庄舞剑的故事。汉代的剑舞既有实战性，也有表演性。</li>
+                    <li><strong>唐代</strong>：剑舞达到鼎盛时期，杜甫在《观公孙大娘弟子舞剑器行》中生动描绘了公孙大娘的剑舞风采。唐代的剑舞技艺高超，影响深远。</li>
+                    <li><strong>宋代</strong>：剑舞融入戏曲表演，成为戏曲武打的重要组成部分。宋代的"队舞"中也有剑舞的表演。</li>
+                    <li><strong>明清时期</strong>：剑舞在戏曲中得到进一步发展，形成了系统的表演程式。京剧中的剑舞尤其精彩。</li>
+                    <li><strong>近现代</strong>：剑舞从戏曲中独立出来，成为独立的舞蹈形式。现代剑舞在传统基础上融入了新的创作理念。</li>
+                </ul>
+                
+                <h3>艺术特色与审美特征</h3>
+                <p>剑舞具有鲜明的艺术特色：</p>
+                <ul>
+                    <li><strong>刚柔并济</strong>：既有武术的刚劲有力，又有舞蹈的柔美流畅。这种刚柔相济的风格体现了中国传统美学的中和之美。</li>
+                    <li><strong>形神兼备</strong>：既注重外在的形态美，又强调内在的精神气质。剑舞要求"剑如其人"，通过剑舞展现舞者的精神风貌。</li>
+                    <li><strong>动静结合</strong>：动态的舞剑与静态的亮相相结合，形成鲜明的节奏对比。动静之间的转换体现了中国哲学的辩证思维。</li>
+                    <li><strong>险稳相生</strong>：惊险的剑技与稳健的身法相统一。剑舞中的高难度动作往往需要极好的平衡能力和控制能力。</li>
+                    <li><strong>声形相应</strong>：剑的风声与舞蹈的节奏相呼应。舞剑时剑刃破空的声音与舞蹈动作相得益彰。</li>
+                    <li><strong>意象丰富</strong>：通过剑舞创造丰富的艺术意象，如游龙、惊鸿、流星、闪电等，给人以美的享受。</li>
+                </ul>
+                
+                <h3>剑法技巧与表演要素</h3>
+                <p>剑舞的基本剑法包括：</p>
+                <ul>
+                    <li><strong>点剑</strong>：剑尖向下点击，轻灵准确，如蜻蜓点水</li>
+                    <li><strong>崩剑</strong>：剑尖向上挑击，刚劲有力，如白鹤亮翅</li>
+                    <strong>刺剑</strong>：剑尖向前直刺，迅猛凌厉，如流星赶月</li>
+                    <li><strong>劈剑</strong>：剑身向下劈砍，气势磅礴，如泰山压顶</li>
+                    <li><strong>撩剑</strong>：剑身由下向上划弧，优美流畅，如彩云追月</li>
+                    <li><strong>挂剑</strong>：剑身贴身环绕，防护严密，如金钟罩体</li>
+                    <li><strong>云剑</strong>：剑身在头顶平圆绕环，如祥云缭绕</li>
+                    <li><strong>抹剑</strong>：剑身平圆滑动，如行云流水</li>
+                </ul>
+                
+                <p>除了剑法技巧，剑舞还强调身法、步法、眼法的配合，要求做到"身剑合一"。</p>
+                
+                <h3>文化内涵与精神象征</h3>
+                <p>剑舞蕴含着丰富的文化内涵：</p>
+                <ul>
+                    <li><strong>尚武精神的体现</strong>：反映了中华民族的尚武传统和勇敢精神</li>
+                    <li><strong>文武之道的象征</strong>：体现了"文武双全"的人格理想，是中国古代士人修养的重要内容</li>
+                    <li><strong>侠义精神的载体</strong>：通过剑舞表现侠客的豪情壮志和正义感</li>
+                    <li><strong>哲学思想的表达</strong>：通过剑的运用体现阴阳、刚柔、虚实等哲学观念</li>
+                    <li><strong>审美理想的展现</strong>：剑舞中蕴含了中国传统美学中对"中和之美"的追求</li>
+                    <li><strong>礼仪文化的传承</strong>：剑在古代是礼仪的重要器物，剑舞中也体现了传统的礼仪规范</li>
+                </ul>
+                
+                <h3>代表性作品与艺术成就</h3>
+                <p>剑舞的代表性作品包括：</p>
+                <ul>
+                    <li><strong>《剑器舞》</strong>：传统剑舞的代表作品，再现了唐代公孙大娘的剑舞风采</li>
+                    <li><strong>《霸王别姬》</strong>：戏曲中的经典剑舞片段，通过剑舞表现项羽的英雄气概和虞姬的柔情</li>
+                    <li><strong>《木兰从军》</strong>：表现女英雄的剑舞，展现花木兰的英勇和智慧</li>
+                    <li><strong>《书剑恩仇录》</strong>：武侠题材的剑舞作品，将剑舞与武侠故事相结合</li>
+                    <li><strong>《江山如画》</strong>：通过剑舞表现祖国山河的壮美，富有诗意和画意</li>
+                </ul>
+                
+                <p>这些作品不仅在艺术上取得了很高成就，也为剑舞的传承和发展做出了重要贡献。</p>
+                
+                <h3>当代价值与发展前景</h3>
+                <p>在当代社会中，剑舞具有重要的文化价值：</p>
+                <ul>
+                    <li><strong>文化传承</strong>：传承和发扬中国传统的剑文化，让古老的技艺焕发新的生机</li>
+                    <li><strong>艺术创新</strong>：为当代舞蹈创作提供丰富的素材，促进舞蹈艺术的多样化发展</li>
+                    <li><strong>健身养生</strong>：作为一种健身方式，剑舞能够锻炼身体，陶冶性情，有益身心健康</li>
+                    <li><strong>国际交流</strong>：在国际文化交流中展现中国文化的独特魅力，促进中外文化交流</li>
+                    <li><strong>教育功能</strong>：通过剑舞学习，培养青少年的纪律性、专注力和审美能力</li>
+                </ul>
+                
+                <p>随着人们对传统文化的重视和舞蹈艺术的不断发展，剑舞必将在新的时代条件下焕发更加绚丽的光彩。</p>
+                
+                <h3>学习剑舞的途径与方法</h3>
+                <p>对于想要学习剑舞的爱好者，建议采取以下方法：</p>
+                <ul>
+                    <li>先学习基本的武术功底和舞蹈基础</li>
+                    <li>从木剑开始练习，掌握基本剑法后再使用真剑</li>
+                    <li>注重基本功的训练，如腕力、臂力、腰力的锻炼</li>
+                    <li>学习剑舞的理论知识，了解其文化内涵</li>
+                    <li>观摩优秀的剑舞作品，学习表演技巧</li>
+                    <li>在专业老师指导下进行系统训练，注意安全</li>
+                </ul>
+                
+                <p>剑舞作为中国古典舞的重要分支，在当代继续焕发着生机与活力。它不仅是一种艺术形式，更是一种文化符号，承载着中华民族的精神追求和审美理想。通过学习剑舞，我们不仅能够掌握一门艺术技能，更能深入理解中国传统文化的精神内涵，从而更好地传承和发展这一宝贵的文化遗产。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 舞蹈欣赏 -->
+    <section id="appreciation-page" class="page">
+        <div class="container">
+            <button class="back-button" data-page="home">← 返回首页</button>
+            <h2 class="section-title">舞蹈欣赏</h2>
+            <p style="text-align: center; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                欣赏优秀的古典舞作品是学习舞蹈的重要环节。通过观摩大师级舞者的表演，我们能够感受古典舞的艺术魅力，学习表演技巧，提升审美能力。以下是几个经典的古典舞作品，供您欣赏学习。
+            </p>
+            <div class="sections-grid">
+                <div class="section-card" data-appreciation="only-green">
+                    <div class="section-img">🌿</div>
+                    <div class="section-content">
+                        <h3>《只此青绿》</h3>
+                        <p>2022年春晚爆款舞蹈，以北宋王希孟《千里江山图》为背景，通过舞蹈语言展现中国山水画的意境美</p>
+                    </div>
+                </div>
+                <div class="section-card" data-appreciation="luoshen">
+                    <div class="section-img">💧</div>
+                    <div class="section-content">
+                        <h3>《洛神水赋》</h3>
+                        <p>河南卫视端午奇妙游水下舞蹈，舞者在水下完成高难度动作，展现古典舞的柔美与力量</p>
+                    </div>
+                </div>
+                <div class="section-card" data-appreciation="tang-palace">
+                    <div class="section-img">🏯</div>
+                    <div class="section-content">
+                        <h3>《唐宫夜宴》</h3>
+                        <p>2021年河南卫视春晚节目，通过活泼生动的舞蹈语言，展现唐代宫廷乐舞的盛况</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 《只此青绿》详情页 -->
+    <section id="only-green-appreciation-page" class="page">
+        <div class="container">
+            <button class="back-button" data-page="appreciation">← 返回欣赏</button>
+            <div class="detail-content">
+                <h2>《只此青绿》舞蹈诗剧</h2>
+                <p>《只此青绿》是2022年央视春晚舞台上惊艳亮相的舞蹈作品，以北宋画家王希孟的《千里江山图》为创作背景，通过舞蹈语言展现了中国山水画的意境美，将古典舞与现代舞台技术完美结合。</p>
+                
+                <h3>创作背景与灵感来源</h3>
+                <p>《只此青绿》的创作灵感来源于北宋画家王希孟的传世名作《千里江山图》。这幅画作以其青绿山水、壮丽气势而闻名，是中国绘画史上的瑰宝。舞蹈编导韩真、周莉亚从这幅画作中汲取灵感，试图通过舞蹈语言展现中国山水画的意境美和宋代美学的独特魅力。</p>
+                
+                <p>舞蹈名称"只此青绿"取自《千里江山图》的青绿设色特点，同时也寓意着"唯有青绿"的纯粹美学追求。作品通过舞者的肢体语言，将静态的山水画卷转化为动态的舞蹈意象，创造了一种"人在画中游"的艺术效果。</p>
+                
+                <h3>艺术特色与表现手法</h3>
+                <p>《只此青绿》在艺术表现上具有以下特色：</p>
+                <ul>
+                    <li><strong>青绿色彩的视觉呈现</strong>：舞者身着青绿色长裙，通过服装的色彩和质感，再现了《千里江山图》的青绿山水意境。</li>
+                    <li><strong>山水意象的舞蹈转化</strong>：通过舞者的身体造型和队形变化，创造出山峦起伏、云雾缭绕的山水意象。</li>
+                    <li><strong>动静结合的节奏处理</strong>：舞蹈中既有缓慢优雅的静态造型，也有流畅连贯的动态流动，形成鲜明的节奏对比。</li>
+                    <li><strong>虚实相生的空间营造</strong>：通过灯光、投影等舞台技术，创造虚实结合的空间效果，增强舞蹈的视觉冲击力。</li>
+                    <li><strong>宋代美学的当代诠释</strong>：将宋代文人画的审美理念与现代舞蹈语言相结合，展现中国传统美学的当代价值。</li>
+                </ul>
+                
+                <h3>舞蹈结构与表现内容</h3>
+                <p>《只此青绿》的舞蹈结构分为三个主要部分：</p>
+                <ul>
+                    <li><strong>序章：青绿初现</strong>：舞者以缓慢优雅的动作出场，通过身体的起伏和伸展，展现山水画卷的徐徐展开。</li>
+                    <li><strong>主体：山水意象</strong>：舞者通过队形变化和身体造型，创造出山峦、云雾、流水等山水意象，表现《千里江山图》的壮丽景色。</li>
+                    <li><strong>尾声：画境永恒</strong>：舞者逐渐静止，形成一幅完整的山水画卷，表达艺术永恒、精神不朽的主题。</li>
+                </ul>
+                
+                <p>整个舞蹈通过舞者的肢体语言，将《千里江山图》的静态美转化为动态美，展现了中国山水画的意境美和宋代美学的独特魅力。</p>
+                
+                <h3>艺术成就与社会影响</h3>
+                <p>《只此青绿》在艺术上取得了显著成就：</p>
+                <ul>
+                    <li><strong>创新性的舞蹈语言</strong>：开创了将中国山水画转化为舞蹈语言的新途径，丰富了古典舞的表现手法。</li>
+                    <li><strong>传统文化的当代转化</strong>：成功实现了传统文化元素的当代艺术转化，为传统文化的创新性发展提供了范例。</li>
+                    <li><strong>广泛的社会影响</strong>：在2022年春晚播出后迅速走红，引发了全社会对中国传统美学的关注和讨论。</li>
+                    <li><strong>国际文化交流</strong>：作为中国文化的代表作品，在国际舞台上展现了中国传统美学的独特魅力。</li>
+                </ul>
+                
+                <p>《只此青绿》的成功不仅在于其艺术上的创新，更在于它唤起了人们对中国传统文化的认同和自豪感，成为传统文化当代转化的典范之作。</p>
+                
+                <h3>《只此青绿》完整表演视频</h3>
+                <div class="video-preview" data-video="https://player.bilibili.com/player.html?bvid=BV1CZ4y1d7hs&autoplay=0">
+                    <div class="play-overlay">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-container" id="only-green-video">
+                    <iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                
+                <p><strong>视频时长：5分57秒</strong></p>
+                <p><strong>表演团队：中国东方演艺集团</strong></p>
+                <p><strong>编导：韩真、周莉亚</strong></p>
+                <p><strong>首演时间：2022年央视春晚</strong></p>
+                
+                <h3>欣赏要点与学习价值</h3>
+                <p>欣赏《只此青绿》时，可以关注以下几个方面：</p>
+                <ul>
+                    <li>观察舞者如何通过身体造型表现山水意象</li>
+                    <li>注意舞蹈中动静结合的节奏处理</li>
+                    <li>体会青绿色彩在舞蹈中的视觉表现力</li>
+                    <li>感受宋代美学在当代舞蹈中的转化与创新</li>
+                    <li>思考传统文化元素如何与现代艺术形式相结合</li>
+                </ul>
+                
+                <p>《只此青绿》不仅是一部优秀的舞蹈作品，更是中国传统文化当代转化的成功范例。通过欣赏这部作品，我们能够感受到中国传统美学的独特魅力和当代价值，同时也能够学习到如何将传统文化元素融入现代艺术创作。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 《洛神水赋》详情页 -->
+    <section id="luoshen-appreciation-page" class="page">
+        <div class="container">
+            <button class="back-button" data-page="appreciation">← 返回欣赏</button>
+            <div class="detail-content">
+                <h2>《洛神水赋》水下舞蹈</h2>
+                <p>《洛神水赋》是河南卫视2021年《端午奇妙游》节目中的水下舞蹈作品，舞者在水下完成高难度动作，展现古典舞的柔美与力量，创造如梦似幻的艺术效果。该作品一经播出便迅速走红，被誉为"水下敦煌"。</p>
+                
+                <h3>创作背景与灵感来源</h3>
+                <p>《洛神水赋》的创作灵感来源于曹植的《洛神赋》和敦煌壁画中的飞天形象。编导团队希望通过水下舞蹈这一创新形式，展现中国传统文化的独特魅力。作品名称"洛神水赋"融合了《洛神赋》的文学意象和水下表演的艺术形式，寓意着水中洛神的诗意形象。</p>
+                
+                <p>舞蹈以敦煌飞天为原型，结合《洛神赋》中"翩若惊鸿，婉若游龙"的描写，通过水下舞蹈的特殊效果，创造了一种超现实的梦幻美感。舞者何灏浩在水下完成了一系列高难度动作，展现了古典舞在水下环境中的独特表现力。</p>
+                
+                <h3>艺术特色与创新之处</h3>
+                <p>《洛神水赋》在艺术表现上具有以下特色：</p>
+                <ul>
+                    <li><strong>水下表演的创新形式</strong>：开创了古典舞水下表演的先河，通过水的浮力和阻力，增强了舞蹈的飘逸感和梦幻感。</li>
+                    <li><strong>飞天形象的当代诠释</strong>：将敦煌壁画中的飞天形象转化为水下舞蹈，展现了传统文化元素的当代创新。</li>
+                    <li><strong>技术难度的突破</strong>：舞者需要在水下完成憋气、控制浮力、保持舞姿等高难度动作，对舞者的体能和技术提出了极高要求。</li>
+                    <li><strong>视觉效果的创新</strong>：通过水下摄影和后期制作，创造了如梦似幻的视觉效果，增强了舞蹈的艺术感染力。</li>
+                    <li><strong>文化符号的现代转化</strong>：将《洛神赋》的文学意象和敦煌飞天的艺术形象转化为现代观众易于接受的视觉语言。</li>
+                </ul>
+                
+                <h3>舞蹈结构与表现内容</h3>
+                <p>《洛神水赋》的舞蹈结构分为四个主要部分：</p>
+                <ul>
+                    <li><strong>序章：洛神初现</strong>：舞者从水底缓缓升起，通过轻柔的手臂动作和身体旋转，展现洛神降临的意境。</li>
+                    <li><strong>发展：水中翩跹</strong>：舞者在水下完成一系列旋转、漂浮、伸展动作，表现洛神"翩若惊鸿，婉若游龙"的优美姿态。</li>
+                    <li><strong>高潮：飞天起舞</strong>：舞者通过大幅度的身体动作和长袖的舞动，展现飞天起舞的壮丽场景。</li>
+                    <li><strong>尾声：渐行渐远</strong>：舞者缓缓沉入水底，通过渐弱的动作和表情，表现洛神离去的不舍与惆怅。</li>
+                </ul>
+                
+                <p>整个舞蹈通过水下环境的特殊效果，增强了《洛神赋》中描绘的梦幻感和超现实感，创造了一种独特的艺术体验。</p>
+                
+                <h3>技术难点与创新突破</h3>
+                <p>《洛神水赋》在技术实现上面临诸多挑战：</p>
+                <ul>
+                    <li><strong>水下呼吸控制</strong>：舞者需要在水中完成长达50秒的憋气表演，同时保持优美的舞姿和表情。</li>
+                    <li><strong>浮力与阻力控制</strong>：水的浮力和阻力改变了舞蹈的动作质感，舞者需要适应水下环境，调整动作的力度和速度。</li>
+                    <li><strong>服装与道具处理</strong>：长袖和裙摆在水下会产生不同的运动效果，需要精心设计和控制。</li>
+                    <li><strong>水下摄影技术</strong>：需要特殊的水下摄影设备和灯光布置，才能捕捉到清晰的画面和优美的光影效果。</li>
+                    <li><strong>后期制作技术</strong>：通过后期调色和特效处理，增强画面的梦幻感和艺术感染力。</li>
+                </ul>
+                
+                <p>这些技术难点的成功突破，使《洛神水赋》成为水下舞蹈的里程碑式作品。</p>
+                
+                <h3>《洛神水赋》完整表演视频</h3>
+                <div class="video-preview" data-video="https://player.bilibili.com/player.html?bvid=BV1ge411z7xs&autoplay=0">
+                    <div class="play-overlay">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-container" id="luoshen-video">
+                    <iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                
+                <p><strong>视频时长：4分02秒</strong></p>
+                <p><strong>表演者：何灏浩</strong></p>
+                <p><strong>制作单位：河南广播电视台</strong></p>
+                <p><strong>首播时间：2021年端午节</strong></p>
+                
+                <h3>艺术成就与社会影响</h3>
+                <p>《洛神水赋》在艺术上取得了显著成就：</p>
+                <ul>
+                    <li><strong>创新性的艺术形式</strong>：开创了古典舞水下表演的新形式，丰富了舞蹈艺术的表现手段。</li>
+                    <li><strong>传统文化的当代传播</strong>：通过创新的艺术形式，使传统文化以更易于接受的方式传播给年轻观众。</li>
+                    <li><strong>广泛的社会影响</strong>：在社交媒体上引发热议，相关话题阅读量超过10亿次，成为现象级文化事件。</li>
+                    <li><strong>国际文化交流</strong>：被多家国际媒体报道，成为中国文化走出去的成功案例。</li>
+                    <li><strong>行业示范效应</strong>：激发了更多艺术工作者对传统文化创新表达的探索，推动了传统文化与现代科技的融合。</li>
+                </ul>
+                
+                <p>《洛神水赋》的成功不仅在于其艺术上的创新，更在于它展现了传统文化在当代的生命力和创造力，为传统文化的创新性发展提供了新的思路和方向。</p>
+                
+                <h3>欣赏要点与学习价值</h3>
+                <p>欣赏《洛神水赋》时，可以关注以下几个方面：</p>
+                <ul>
+                    <li>观察舞者如何在水下环境中控制身体和表情</li>
+                    <li>注意水下环境对舞蹈动作质感的影响</li>
+                    <li>体会《洛神赋》文学意象在舞蹈中的转化</li>
+                    <li>感受敦煌飞天形象在水下舞蹈中的创新表现</li>
+                    <li>思考传统文化如何通过创新形式获得新的生命力</li>
+                </ul>
+                
+                <p>《洛神水赋》不仅是一部优秀的舞蹈作品，更是传统文化当代创新的成功范例。通过欣赏这部作品，我们能够感受到传统文化在当代的活力和创造力，同时也能够学习到如何通过创新形式展现传统文化的独特魅力。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 《唐宫夜宴》详情页 -->
+    <section id="tang-palace-appreciation-page" class="page">
+        <div class="container">
+            <button class="back-button" data-page="appreciation">← 返回欣赏</button>
+            <div class="detail-content">
+                <h2>《唐宫夜宴》舞蹈</h2>
+                <p>《唐宫夜宴》是2021年河南卫视春晚节目中的舞蹈作品，通过活泼生动的舞蹈语言，展现唐代宫廷乐舞的盛况和唐代女性的生活情趣。该作品以其独特的创意和精湛的表演，成为2021年春晚的一大亮点，引发了广泛的社会关注。</p>
+                
+                <h3>创作背景与灵感来源</h3>
+                <p>《唐宫夜宴》的创作灵感来源于唐代壁画和陶俑中的乐舞形象。编导团队从河南博物院收藏的唐代乐舞俑中汲取灵感，试图通过舞蹈再现唐代宫廷乐舞的盛况。作品名称"唐宫夜宴"直接点明了舞蹈的主题——唐代宫廷的夜宴乐舞。</p>
+                
+                <p>舞蹈以一群唐代宫女为主角，通过她们准备参加夜宴的过程，展现唐代宫廷生活的丰富多彩。作品不仅再现了唐代乐舞的形态，更通过生动的人物刻画，展现了唐代女性的活泼性格和生活情趣。</p>
+                
+                <h3>艺术特色与表现手法</h3>
+                <p>《唐宫夜宴》在艺术表现上具有以下特色：</p>
+                <ul>
+                    <li><strong>唐代形象的当代诠释</strong>：舞者通过特殊的化妆和服装设计，再现了唐代壁画中人物丰腴的体态和丰满的面容。</li>
+                    <li><strong>活泼生动的人物刻画</strong>：通过细腻的表情和肢体语言，展现了唐代宫女活泼、俏皮的性格特点。</li>
+                    <li><strong>虚实结合的舞台呈现</strong>：通过投影技术和实景结合，创造了穿越时空的视觉效果，增强了舞蹈的戏剧性和观赏性。</li>
+                    <li><strong>传统与现代的融合</strong>：在传统舞蹈语言的基础上，融入了现代编舞理念，使作品既具有历史感又富有现代气息。</li>
+                    <li><strong>叙事性与舞蹈性的结合</strong>：通过简单的故事情节，将多个舞蹈片段串联起来，增强了作品的可看性和感染力。</li>
+                </ul>
+                
+                <h3>舞蹈结构与表现内容</h3>
+                <p>《唐宫夜宴》的舞蹈结构分为三个主要部分：</p>
+                <ul>
+                    <li><strong>序章：宫女梳妆</strong>：一群宫女在镜前梳妆打扮，通过活泼俏皮的动作，展现她们准备参加夜宴的兴奋心情。</li>
+                    <li><strong>主体：夜宴乐舞</strong>：宫女们来到夜宴现场，表演各种唐代乐舞，包括袖舞、胡旋舞等，展现唐代宫廷乐舞的丰富多彩。</li>
+                    <li><strong>尾声：尽兴而归</strong>：夜宴结束，宫女们依依不舍地离开，通过渐弱的动作和表情，表现她们的留恋和不舍。</li>
+                </ul>
+                
+                <p>整个舞蹈通过生动的人物刻画和丰富的舞蹈语言，再现了唐代宫廷乐舞的盛况，展现了唐代文化的开放和包容。</p>
+                
+                <h3>人物形象与服装设计</h3>
+                <p>《唐宫夜宴》在人物形象和服装设计上具有以下特点：</p>
+                <ul>
+                    <li><strong>唐代妆容的复原</strong>：舞者通过特殊的化妆技术，再现了唐代女性丰腴的面容和特色的妆容，如额黄、花钿、斜红等。</li>
+                    <li><strong>唐代服饰的再现</strong>：舞者身着唐代典型的齐胸襦裙，色彩鲜艳，图案繁复，再现了唐代服饰的华丽风格。</li>
+                    <li><strong>人物性格的差异化</strong>：通过不同的服装色彩和配饰，区分不同角色的性格特点，增强作品的戏剧性。</li>
+                    <li><strong>道具的巧妙运用</strong>：使用铜镜、团扇等唐代常见物品作为道具，增强作品的历史感和真实感。</li>
+                    <li><strong>现代元素的融入</strong>：在传统服饰的基础上，融入了现代设计元素，使服装既具有历史感又符合现代审美。</li>
+                </ul>
+                
+                <p>这些精心的设计使《唐宫夜宴》在视觉上具有强烈的历史感和艺术感染力。</p>
+                
+                <h3>《唐宫夜宴》完整表演视频</h3>
+                <div class="video-preview" data-video="https://player.bilibili.com/player.html?bvid=BV1XK4y1n7Vi&autoplay=0">
+                    <div class="play-overlay">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-container" id="tang-palace-video">
+                    <iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                
+                <p><strong>视频时长：5分56秒</strong></p>
+                <p><strong>表演团队：郑州歌舞剧院</strong></p>
+                <p><strong>制作单位：河南广播电视台</strong></p>
+                <p><strong>首播时间：2021年河南卫视春晚</strong></p>
+                
+                <h3>艺术成就与社会影响</h3>
+                <p>《唐宫夜宴》在艺术上取得了显著成就：</p>
+                <ul>
+                    <li><strong>创新性的叙事方式</strong>：通过生动的故事情节和人物刻画，使舞蹈作品具有更强的戏剧性和感染力。</li>
+                    <li><strong>传统文化的当代传播</strong>：通过活泼生动的艺术形式，使唐代文化以更易于接受的方式传播给现代观众。</li>
+                    <li><strong>广泛的社会影响</strong>：在社交媒体上引发热议，相关话题阅读量超过5亿次，成为现象级文化事件。</li>
+                    <li><strong>文化自信的展现</strong>：通过展现唐代文化的辉煌，增强了观众的文化自信和民族自豪感。</li>
+                    <li><strong>行业创新示范</strong>：为传统文化节目的创新提供了新的思路和方向，推动了传统文化与现代传媒的融合。</li>
+                </ul>
+                
+                <p>《唐宫夜宴》的成功不仅在于其艺术上的创新，更在于它展现了传统文化在当代的生命力和吸引力，为传统文化的创新性发展提供了成功的范例。</p>
+                
+                <h3>欣赏要点与学习价值</h3>
+                <p>欣赏《唐宫夜宴》时，可以关注以下几个方面：</p>
+                <ul>
+                    <li>观察舞者如何通过表情和肢体语言刻画人物性格</li>
+                    <li>注意唐代乐舞动作的特点和风格</li>
+                    <li>体会唐代妆容和服饰的历史感和艺术感</li>
+                    <li>感受作品如何通过简单的故事情节增强感染力</li>
+                    <li>思考传统文化如何通过创新形式获得新的生命力</li>
+                </ul>
+                
+                <p>《唐宫夜宴》不仅是一部优秀的舞蹈作品，更是传统文化当代创新的成功范例。通过欣赏这部作品，我们能够感受到唐代文化的辉煌和魅力，同时也能够学习到如何通过生动的艺术形式展现历史文化的丰富内涵。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 视频播放器模态框 -->
+    <div id="video-modal" class="video-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="video-title">古典舞视频</h3>
+                <button class="close-button">&times;</button>
+            </div>
+            <div class="video-container">
+                <iframe id="video-player" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>关于我们</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">团队介绍</a></li>
+                        <li><a href="#">发展历程</a></li>
+                        <li><a href="#">合作伙伴</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>学习资源</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">入门教程</a></li>
+                        <li><a href="#">进阶课程</a></li>
+                        <li><a href="#">大师课堂</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">客服支持</a></li>
+                        <li><a href="#">意见反馈</a></li>
+                        <li><a href="#">合作咨询</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>关注我们</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">微信公众号</a></li>
+                        <li><a href="#">微博</a></li>
+                        <li><a href="#">抖音</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 云袖舞 - 中国古典舞学习平台 | 保留所有权利</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 页面导航功能
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            const ctaButton = document.querySelector('.cta-button');
+            const featureCards = document.querySelectorAll('.feature-card');
+            const categoryCards = document.querySelectorAll('.category-card');
+            const sectionCards = document.querySelectorAll('.section-card');
+            const backButtons = document.querySelectorAll('.back-button');
+            const logo = document.querySelector('.logo');
+            
+            // 导航切换函数
+            function navigateToPage(pageId) {
+                // 隐藏所有页面
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // 显示目标页面
+                const targetPage = document.getElementById(`${pageId}-page`);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+                
+                // 更新导航激活状态
+                navLinks.forEach(link => {
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+                
+                // 滚动到顶部
+                window.scrollTo(0, 0);
+                
+                // 停止所有视频
+                stopAllVideos();
+            }
+            
+            // 停止所有视频函数
+            function stopAllVideos() {
+                // 停止模态框中的视频
+                const modalIframe = document.getElementById('video-player');
+                if (modalIframe) {
+                    modalIframe.src = '';
+                }
+                
+                // 停止学习页面中的视频
+                const learningVideos = document.querySelectorAll('.video-container iframe');
+                learningVideos.forEach(video => {
+                    video.src = video.src.replace('&autoplay=1', '&autoplay=0');
+                });
+                
+                // 隐藏所有学习视频容器
+                const videoContainers = document.querySelectorAll('.video-container');
+                videoContainers.forEach(container => {
+                    container.classList.remove('active');
+                });
+                
+                // 显示所有视频预览
+                const videoPreviews = document.querySelectorAll('.video-preview');
+                videoPreviews.forEach(preview => {
+                    preview.style.display = 'block';
+                });
+            }
+            
+            // 为导航链接添加点击事件
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    navigateToPage(pageId);
+                });
+            });
+            
+            // CTA按钮点击事件
+            if (ctaButton) {
+                ctaButton.addEventListener('click', function() {
+                    const pageId = this.getAttribute('data-page');
+                    navigateToPage(pageId);
+                });
+            }
+            
+            // 功能卡片点击事件
+            featureCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const pageId = this.getAttribute('data-page');
+                    navigateToPage(pageId);
+                });
+            });
+            
+            // 舞蹈分类卡片点击事件 - 跳转到对应文化详情页
+            categoryCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    navigateToPage(`${category}-culture`);
+                });
+            });
+            
+            // 学习部分卡片点击事件
+            sectionCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    if (this.getAttribute('data-section')) {
+                        const section = this.getAttribute('data-section');
+                        navigateToPage(`${section}-detail`);
+                    } else if (this.getAttribute('data-culture')) {
+                        const culture = this.getAttribute('data-culture');
+                        navigateToPage(`${culture}-culture`);
+                    } else if (this.getAttribute('data-appreciation')) {
+                        const appreciation = this.getAttribute('data-appreciation');
+                        navigateToPage(`${appreciation}-appreciation`);
+                    }
+                });
+            });
+            
+            // 返回按钮点击事件
+            backButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const pageId = this.getAttribute('data-page');
+                    navigateToPage(pageId);
+                });
+            });
+            
+            // Logo点击事件
+            if (logo) {
+                logo.addEventListener('click', function() {
+                    const pageId = this.getAttribute('data-page');
+                    navigateToPage(pageId);
+                });
+            }
+            
+            // 学习页面视频预览点击事件
+            const videoPreviews = document.querySelectorAll('.video-preview');
+            videoPreviews.forEach(preview => {
+                preview.addEventListener('click', function() {
+                    const videoUrl = this.getAttribute('data-video').replace('&autoplay=0', '&autoplay=1');
+                    const videoContainer = this.nextElementSibling;
+                    
+                    // 隐藏所有视频预览和容器
+                    document.querySelectorAll('.video-preview').forEach(p => p.style.display = 'none');
+                    document.querySelectorAll('.video-container').forEach(c => c.classList.remove('active'));
+                    
+                    // 显示当前视频
+                    videoContainer.classList.add('active');
+                    const iframe = videoContainer.querySelector('iframe');
+                    iframe.src = videoUrl;
+                });
+            });
+            
+            // 舞蹈欣赏视频播放功能
+            const playButtons = document.querySelectorAll('.video-card .play-button');
+            const videoModal = document.getElementById('video-modal');
+            const videoPlayer = document.getElementById('video-player');
+            const videoTitle = document.getElementById('video-title');
+            const closeButton = document.querySelector('.close-button');
+            
+            playButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const videoUrl = this.getAttribute('data-video');
+                    const videoCard = this.closest('.video-card');
+                    const title = videoCard.querySelector('h3').textContent;
+                    
+                    videoTitle.textContent = title;
+                    videoPlayer.src = videoUrl;
+                    videoModal.classList.add('active');
+                });
+            });
+            
+            // 关闭视频模态框
+            closeButton.addEventListener('click', function() {
+                videoModal.classList.remove('active');
+                videoPlayer.src = '';
+            });
+            
+            // 点击模态框背景关闭
+            videoModal.addEventListener('click', function(e) {
+                if (e.target === videoModal) {
+                    videoModal.classList.remove('active');
+                    videoPlayer.src = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
